@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
+
 public class Katamari : MonoBehaviour
 {
     [SerializeField] private AudioSource _equipAudioSource;
@@ -13,11 +15,14 @@ public class Katamari : MonoBehaviour
     // Add a member variable to represent a LIST of all of the Collectable 
     //      objects we've collected named _katamariCollection.
     // Then, uncomment the code in SetSpherePosition().
-
+    [SerializeField] private List<Collectable> _katamariCollection;
     // ------------------------------------------------------------------------
     // There's probably a member variable you need to declare in a built-in
     //      Unity method that runs once, before Update starts...
-    
+    private void Start()
+    {
+        SetSpherePosition();
+    }
 
     // ------------------------------------------------------------------------
     private void OnTriggerEnter(Collider otherCollider)
@@ -25,12 +30,20 @@ public class Katamari : MonoBehaviour
         // Find the Collectable Component on the object we collided with.
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
-
+        foreach (Collectable x in _katamariCollection)
+        {
+            if(x.gameObject.GetComponent<Collider>()==otherCollider)
+            {
+                
+            }
+        }
         if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
+            _sphereTransform.transform.localScale= _sphereTransform.transform.localScale*_radiusGrowAmount;
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
-
+            
+            SetSpherePosition();
             // Add the new Collectable to our list of hit objects.
             
 
@@ -49,18 +62,21 @@ public class Katamari : MonoBehaviour
     {
         // Modify this if statement to ALSO check if we have any entries in our
         //  katamari collection.
-        if(collision.gameObject.tag.Equals("Obstacle"))
+        if(collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count>0)
         {
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
             // AFTER changing its size, call SetSpherePosition() to fix its position.
-            
-
+            _sphereTransform.transform.localScale= _sphereTransform.transform.localScale*_radiusGrowAmount;
+            Debug.Log(_sphereTransform.transform.localScale);
+            SetSpherePosition();
             // Grab a RANDOM member of our katamari collection.
+            int randy = Random.Range(0,_katamariCollection.Count-1);
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
+            float skyX = Random.Range(0.4f,0.8f);
             // Then, DROP that Collectable.
-
+            _katamariCollection[randy].Drop(skyX);
             // Finally, remove the entry from the _katamariCollection.
-
+            _katamariCollection.Remove(_katamariCollection[randy]);
             _unequipAudioSource.Play();
         }
     }
@@ -72,7 +88,7 @@ public class Katamari : MonoBehaviour
     // This method sets up the sphere to be in the corret position in front
     //      of the player, and ensures all of the objects inside the katamari
     //      remain in its center.
-    /*
+    
     private void SetSpherePosition ()
     {
         // place the sphere in front of the player
@@ -93,5 +109,5 @@ public class Katamari : MonoBehaviour
             }
         }
     }
-    */
+    
 }

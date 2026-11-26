@@ -42,6 +42,25 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
+        if (vertical!=0 || horizontal!=0)
+        {
+            _animator.SetBool("Walking",true);
+        }
+        else
+        {
+            _animator.SetBool("Walking",false);
+        }
+        transform.Translate(
+            ((vertical * Vector3.forward) + (horizontal * Vector3.right))
+            * _moveSpeed * Time.deltaTime);
+        if(_isGrounded==true && Input.GetKey(KeyCode.Space))
+        {
+    
+            _playerRigidbody.linearVelocity=new Vector3 (_playerRigidbody.linearVelocity.x,_jump);
+            _isGrounded=false;
+            _animator.SetTrigger("Jumping");
+        }
+        
         
 
         // This rotates the ball as you move.
@@ -56,4 +75,16 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.collider.CompareTag("Ground")==true)
+        {
+            _isGrounded=true;
+        }
+        if(collision.collider.CompareTag("Obstacle")==true)
+        {
+           _animator.SetTrigger("Damaged");
+        }
+
+    }
 }
