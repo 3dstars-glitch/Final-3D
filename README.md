@@ -13,12 +13,11 @@ TODO.
 ### Milestone 1
 #### Report 1
 
-TODO.
-
+Playtest Results, the game runs great but the animations don't play and the player tends to spin after game end but everything else looks great.
 
 #### Report 2
 
-TODO.
+sorry for the late report as well, the game runs really great but the scoreboard doesn't show correct information if you kicked the same object over and over.
 
 
 ### Milestone 2
