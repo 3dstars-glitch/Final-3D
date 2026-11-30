@@ -1,7 +1,10 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+
+
+A technical problem that I had encountered while building the 3D final was the colliders not being set properly on my collectible objects and having them fall through the terrain object upon starting of the game. I fixed it by having two collider objects, one handled the collidision properties, IE not falling through the floor and another that handled the katamari trigger objects as a trigger itself. This is seen within the Katamari code checking for a trigger that the collectable script now has on the attached object.
+
 
 ### Milestone 2
 TODO.
@@ -9,10 +12,14 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
+
 TODO.
 
+
 #### Report 2
+
 TODO.
+
 
 ### Milestone 2
 #### Report 1

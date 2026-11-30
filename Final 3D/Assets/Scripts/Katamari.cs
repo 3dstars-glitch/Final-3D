@@ -30,14 +30,9 @@ public class Katamari : MonoBehaviour
         // Find the Collectable Component on the object we collided with.
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
-        foreach (Collectable x in _katamariCollection)
-        {
-            if(x.gameObject.GetComponent<Collider>()==otherCollider)
-            {
-                
-            }
-        }
-        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude) {
+       
+
+        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude && otherCollider.GetComponentInParent<Collectable>()!=null) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
             _sphereTransform.transform.localScale= _sphereTransform.transform.localScale*_radiusGrowAmount;
@@ -45,13 +40,17 @@ public class Katamari : MonoBehaviour
             
             SetSpherePosition();
             // Add the new Collectable to our list of hit objects.
-            
+            _katamariCollection.Add(otherCollider.GetComponentInParent<Collectable>());
 
             // Tell the Collectable that we want to collect it.
-
+            otherCollider.GetComponentInParent<Collectable>().Collect(this.transform);
             // If the object has an NPC Component, let it know about being collected
             //      by calling PickUp on the NPC.
-            
+            if(otherCollider.GetComponentInParent<NPC>()!=null)
+            {
+                otherCollider.GetComponentInParent<NPC>().PickUp();
+            }
+             
 
             _equipAudioSource.Play();
         }
@@ -66,13 +65,13 @@ public class Katamari : MonoBehaviour
         {
             // SHRINK the katamari SPHERE by _radiusGrowAmount.
             // AFTER changing its size, call SetSpherePosition() to fix its position.
-            _sphereTransform.transform.localScale= _sphereTransform.transform.localScale*_radiusGrowAmount;
+            _sphereTransform.transform.localScale= _sphereTransform.transform.localScale/_radiusGrowAmount;
             Debug.Log(_sphereTransform.transform.localScale);
             SetSpherePosition();
             // Grab a RANDOM member of our katamari collection.
             int randy = Random.Range(0,_katamariCollection.Count-1);
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
-            float skyX = Random.Range(0.4f,0.8f);
+            float skyX = Random.Range(200,1700);
             // Then, DROP that Collectable.
             _katamariCollection[randy].Drop(skyX);
             // Finally, remove the entry from the _katamariCollection.

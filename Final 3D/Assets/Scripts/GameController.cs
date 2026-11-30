@@ -10,10 +10,13 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
 
+    [SerializeField] private GameObject _GameUi;
+
     // Add member variables to store references to all of the UI text.
-    [SerializeField] private TMP_Text _reactionUiPrefab;
-    private int _uiPoints;
-    private string _uiGameTimer;
+    private TMP_Text _uiPointsC;
+    private TMP_Text _uiPointsU;
+    private TMP_Text _uiPointsR;
+    private TMP_Text _uiGameTimer;
     private int _commonPoints;
     private int _uncommonPoints;
     private int _rarePoints;
@@ -37,7 +40,9 @@ public class GameController : MonoBehaviour
             _timeRemaining -= Time.deltaTime;
             
             // Update the game timer text.
-
+            
+             GameObject targetObj = GameObject.FindWithTag("Time");
+            targetObj.GetComponent<TMP_Text>().SetText("Time Left: "+_timeRemaining.ToString());
             if (_timeRemaining <= 0)
             {
                 EndGame();
@@ -57,6 +62,8 @@ public class GameController : MonoBehaviour
         _timeRemaining = _maxTimeSeconds;
         
         // Update the game timer text.
+        GameObject targetObj = GameObject.FindWithTag("Time");
+            targetObj.GetComponent<TMP_Text>().SetText("Time Left: "+_timeRemaining.ToString());
     }
 
     // ------------------------------------------------------------------------
@@ -73,6 +80,7 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
         
         // Update the final score text in the game over UI.
+        
         
     }
 
@@ -121,7 +129,12 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
+       /* _uiPointsC.SetText("C: "+_commonPoints.ToString());
+        _uiPointsU.SetText("U: "+_uncommonPoints.ToString());
+        _uiPointsR.SetText("R: "+_rarePoints.ToString());
+        */
         
-         _uiPoints.ToString();
+         
+         
     }
 }

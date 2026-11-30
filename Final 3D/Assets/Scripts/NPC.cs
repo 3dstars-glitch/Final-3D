@@ -67,6 +67,7 @@ public class NPC : MonoBehaviour
         if(_wasCaptured==true)
         {
             _explosionVFX.SetActive(true);
+            NPC.Destroy(this);
         }
     }
 

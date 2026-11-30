@@ -11,8 +11,8 @@ public class Collectable : MonoBehaviour
     // Add a member varible to represent each collectable's rarity. Make sure
     //      it can be tuned from the Inspector.
     [SerializeField] private Rarity rarity;
-    private Collider[] _colliders;
-    private Rigidbody _rigidbody;
+    [SerializeField] private Collider[] _colliders;
+    [SerializeField] private Rigidbody _rigidbody;
     private GameController _gameController;
 
     // ------------------------------------------------------------------------
