@@ -10,13 +10,22 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject _startGameUI;
     [SerializeField] private GameObject _gameOverUI;
 
-    [SerializeField] private GameObject _GameUi;
 
     // Add member variables to store references to all of the UI text.
-    private TMP_Text _uiPointsC;
-    private TMP_Text _uiPointsU;
-    private TMP_Text _uiPointsR;
-    private TMP_Text _uiGameTimer;
+    [SerializeField] private TMP_Text _uiPointsC;
+    [SerializeField] private TMP_Text _uiPointsU;
+    [SerializeField] private TMP_Text _uiPointsR;
+
+    [SerializeField] private TMP_Text _uiPointsCFin;
+    [SerializeField] private TMP_Text _uiPointsUFin;
+    [SerializeField] private TMP_Text _uiPointsRFin;
+
+    [SerializeField] private TMP_Text _uiPointsGrandTotal;
+
+    [SerializeField] private TMP_Text _TimerUi;
+
+    [SerializeField] private AudioClip loop;
+    
     private int _commonPoints;
     private int _uncommonPoints;
     private int _rarePoints;
@@ -30,6 +39,7 @@ public class GameController : MonoBehaviour
     {
         SetGameEnabled(false);
         UpdatePointsText();
+        
     }
 
     // ------------------------------------------------------------------------
@@ -41,12 +51,11 @@ public class GameController : MonoBehaviour
             
             // Update the game timer text.
             
-             GameObject targetObj = GameObject.FindWithTag("Time");
-            targetObj.GetComponent<TMP_Text>().SetText("Time Left: "+_timeRemaining.ToString());
+             _TimerUi.SetText("Time Left: "+_timeRemaining.ToShortString(5));
             if (_timeRemaining <= 0)
             {
                 EndGame();
-                _player.enabled=false;
+                
             }
         }
     }
@@ -62,8 +71,8 @@ public class GameController : MonoBehaviour
         _timeRemaining = _maxTimeSeconds;
         
         // Update the game timer text.
-        GameObject targetObj = GameObject.FindWithTag("Time");
-            targetObj.GetComponent<TMP_Text>().SetText("Time Left: "+_timeRemaining.ToString());
+        
+            _TimerUi.SetText("Time Left: "+_timeRemaining.ToShortString(5));
     }
 
     // ------------------------------------------------------------------------
@@ -80,6 +89,38 @@ public class GameController : MonoBehaviour
         _gameOverUI.SetActive(true);
         
         // Update the final score text in the game over UI.
+        if (_commonPoints<10)
+        {
+            _uiPointsCFin.SetText("0"+_commonPoints.ToString()+" common");
+        }
+        else
+        {
+            _uiPointsCFin.SetText(_commonPoints.ToString()+" common");
+        }
+        if (_uncommonPoints<10)
+        {
+            _uiPointsUFin.SetText("0"+_uncommonPoints.ToString()+" uncommon");
+        }
+        else
+        {
+            _uiPointsUFin.SetText(_uncommonPoints.ToString()+" uncommon");
+        }
+        if (_rarePoints<10)
+        {
+            _uiPointsRFin.SetText("0"+_rarePoints.ToString()+" rare");
+        }
+        else
+        {
+            _uiPointsRFin.SetText(_rarePoints.ToString()+" rare");
+        }
+        if ((_commonPoints+_uncommonPoints*2+_rarePoints*3)<10)
+        {
+            _uiPointsGrandTotal.SetText("Final Score: 0"+(_commonPoints+_uncommonPoints*2+_rarePoints*3).ToString());
+        }
+        else
+        {
+            _uiPointsGrandTotal.SetText("Final Score: "+(_commonPoints+_uncommonPoints*2+_rarePoints*3).ToString());
+        }
         
         
     }
@@ -129,10 +170,13 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
-       /* _uiPointsC.SetText("C: "+_commonPoints.ToString());
+        _uiPointsC.SetText("C: "+_commonPoints.ToString());
         _uiPointsU.SetText("U: "+_uncommonPoints.ToString());
         _uiPointsR.SetText("R: "+_rarePoints.ToString());
-        */
+        
+        
+        
+           
         
          
          

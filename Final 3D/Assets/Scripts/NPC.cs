@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,6 +9,7 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
+    [SerializeField] private GameObject TBD;
 
     private Transform _playerTransform;
     private bool _wasCaptured;
@@ -61,13 +63,16 @@ public class NPC : MonoBehaviour
     // Add a built-in Unity method to detect COLLISIONS.
     // IF this NPC was previously captured in the Katamari,
     //      then when it collides with something,
-    //      it should explode.
+    //      it should explode.y
     private void OnCollisionEnter (Collision collision)
     {
-        if(_wasCaptured==true)
+        if(_wasCaptured==true && this.transform.parent==null)
         {
-            _explosionVFX.SetActive(true);
-            NPC.Destroy(this);
+            Instantiate(_explosionVFX,transform.position,quaternion.identity);
+            TBD.SetActive(false);
+            //Destroy(TBD);
+            //NPC.Destroy(this);
+            //NPC.Destroy(GetComponentInParent<GameObject>());
         }
     }
 

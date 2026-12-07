@@ -26,6 +26,7 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
+
         // Rotates the player based on where the mouse is pointed.
         // You don't need to change this code.
         float mouseY = Input.GetAxis("Mouse Y");
@@ -42,17 +43,21 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
+        Debug.Log(vertical);
+        Debug.Log(horizontal);
         if (vertical!=0 || horizontal!=0)
         {
             _animator.SetBool("Walking",true);
+            
         }
         else
         {
             _animator.SetBool("Walking",false);
         }
         transform.Translate(
-            ((vertical * Vector3.forward) + (horizontal * Vector3.right))
-            * _moveSpeed * Time.deltaTime);
+            ((vertical * Vector3.forward) + (horizontal * Vector3.right)) * _moveSpeed * Time.deltaTime);
+        
+        
         if(_isGrounded==true && Input.GetKey(KeyCode.Space))
         {
     

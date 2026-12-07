@@ -31,26 +31,35 @@ public class Katamari : MonoBehaviour
         // Modify this if statement to ALSO check and make sure the Collectable
         //      actually exists, since we might collide with other kinds of objects too.
        
-
-        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude && otherCollider.GetComponentInParent<Collectable>()!=null) {
+        Collectable needed=otherCollider.GetComponent<Collectable>();
+        if(otherCollider.bounds.extents.magnitude <= _katamariCollider.bounds.extents.magnitude && needed!=null) {
             // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
             //      by _radiusGrowAmount.
             _sphereTransform.transform.localScale= _sphereTransform.transform.localScale*_radiusGrowAmount;
+            
+            Transform ball=_sphereTransform;
+            // Add the new Collectable to our list of hit objects.
+            Debug.Log(needed);
+            _katamariCollection.Add(needed);
+
+
+            // Tell the Collectable that we want to collect it.
+            needed.Collect(ball);
+
+
+// I think this might have to do something to do with your errors ^^^^ - feel free to delete after if you want 
+
+            // If the object has an NPC Component, let it know about being collected
+            //      by calling PickUp on the NPC.
+            if(otherCollider.GetComponent<NPC>()!=null)
+            {
+                otherCollider.GetComponent<NPC>().PickUp();
+            }
             // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
             
             SetSpherePosition();
-            // Add the new Collectable to our list of hit objects.
-            _katamariCollection.Add(otherCollider.GetComponentInParent<Collectable>());
-
-            // Tell the Collectable that we want to collect it.
-            otherCollider.GetComponentInParent<Collectable>().Collect(this.transform);
-            // If the object has an NPC Component, let it know about being collected
-            //      by calling PickUp on the NPC.
-            if(otherCollider.GetComponentInParent<NPC>()!=null)
-            {
-                otherCollider.GetComponentInParent<NPC>().PickUp();
-            }
-             
+            
+            
 
             _equipAudioSource.Play();
         }
@@ -71,11 +80,18 @@ public class Katamari : MonoBehaviour
             // Grab a RANDOM member of our katamari collection.
             int randy = Random.Range(0,_katamariCollection.Count-1);
             // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
-            float skyX = Random.Range(200,1700);
+            float skyX = Random.Range(10,39);
             // Then, DROP that Collectable.
-            _katamariCollection[randy].Drop(skyX);
+            Collectable e = _katamariCollection[randy];
             // Finally, remove the entry from the _katamariCollection.
             _katamariCollection.Remove(_katamariCollection[randy]);
+            e.Drop(skyX);
+            // Finally, remove the entry from the _katamariCollection.
+            
+           
+            
+            
+            
             _unequipAudioSource.Play();
         }
     }
@@ -98,13 +114,14 @@ public class Katamari : MonoBehaviour
         // move all of the katamari objects to the new katamari center
         foreach(Collectable collectable in _katamariCollection)
         {
+            
             if(collectable != null)
             {
                 collectable.transform.position = _sphereTransform.position;   
             }
             else
             {
-                Debug.LogError("null item in katamari collectables list");
+             Debug.LogError("null item in katamari collectables list");
             }
         }
     }

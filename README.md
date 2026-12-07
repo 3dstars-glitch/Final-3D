@@ -7,7 +7,9 @@ A technical problem that I had encountered while building the 3D final was the c
 
 
 ### Milestone 2
-TODO.
+
+A technical problem that I had encountered while building the 3D final was the objects with npc coding on them were not finding the gamecontroller and crashing the game alltogther. I fixed it by just having all collectibles have the gamecontroller all ready set onto the correct one which fixed the crashing alltogther. And a addition from last milestone's problems, I fixed it and fixed the detection on the obstacles using a mesh collider which prevents the objects from getting stuck ontop of the obstacles.
+
 
 ## Playtesting Reports
 ### Milestone 1
@@ -22,10 +24,10 @@ sorry for the late report as well, the game runs really great but the scoreboard
 
 ### Milestone 2
 #### Report 1
-TODO.
+It runs great, and everything seems to work flawlessly.
 
 #### Report 2
-TODO.
+The game runs great, but has a few problems in both how the items drop and the inputs only allowing you to go forwards and not horizontal at the same time and vice versa for the horizontal and vertical inputs as well. Another thing that occur was the item drops not working properly and the ball freaking out after losing all items and running into something again.
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
